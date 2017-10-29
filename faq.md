@@ -1,0 +1,2 @@
+## Why a new repo instead of a branch?
+2.0 will involve significant rewrites of the majority of the code, and the new message protocol will not be compatible with existing Moppy projects.  It didn't make sense to make this a "branch" of the legacy code if no future merging was possible / even made sense.
