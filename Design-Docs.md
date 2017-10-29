@@ -1,6 +1,6 @@
 A working draft the the design for Moppy 2.0
 
-## Overview
+# Overview
 The general goals of Moppy 2.0 are:
 * To modularize the code a bit (i.e. breaking core functionality into a separate library)
 * Improve user experience (i.e. better GUI, easier setup)
@@ -8,7 +8,9 @@ The general goals of Moppy 2.0 are:
 
 To that end, the plan is to create slightly more robust message protocol that offloads a tiny bit more logic onto the device-side of things, to free up the controller library to be a little more generic.  The GUI will be rewritten separate from the core logic code, and also allow remote configuration of the receiving devices.  And generally the project is going to be restructured a little to allow contributions for other platforms and instruments.
 
-## Message Protocol
+# Message Protocol
+
+## Bytes
 
 | Byte | Required? | Example | Contents |
 | ---- | --------- | ------- | -------- |
@@ -18,3 +20,17 @@ To that end, the plan is to create slightly more robust message protocol that of
 | Length | Yes | `00000010`<br/> (Two byte body)| Indicates the number of bytes **following this byte** that make up the message body.  For example, a command with two payload bytes would have a length of 3. | 
 | Command | Yes | `00001010` | The command for this message (see table below) |
 | Payload | No | `01101011 00100010 ...` | Zero or more bytes containing relevant payload information for the given command. |
+
+## Commands
+
+### System commands
+
+| Command | Command Byte | Payload Bytes | Description |
+| ---- | ---- | ---- | ---- |
+| Ping | `0x80` | None | Requests a pong message from any Moppy devices on the network |
+| Pong | `0x81` | `[DeviceAddress]` `[NumberOfSubAddresses]` | A pong message returned by devices when requested by the controller.  The first payload byte indicates the device address, the second indicates the number of sub-addresses available on this device.  **Note:** It is allowed for multiple devices to have the same address, possibly with a different number of sub-addresses |
+| Reset | `0x82` | None | Instructs all devices to halt, and return to start / ready state |
+| Sequence Start | `0x83` | None | Informs all devices that a sequence has started (should precede note messages) |
+| Sequence Stop | `0x84` | None | Informs all devices that the sequence has stopped.  Devices should halt, but not necessarily reset to their start / ready state |
+
+### Device commands
