@@ -25,6 +25,7 @@ Moppy messages have a 3-4 byte preamble, followed by a 1+ byte payload
 
 ### System commands
 These commands should be addressed to `00000000` and contain no sub-address.
+
 | Command | Command Byte | Payload Bytes | Description |
 | ---- | ---- | ---- | ---- |
 | Ping | `0x80` | None | Requests a pong message from any Moppy devices on the network |
@@ -34,7 +35,8 @@ These commands should be addressed to `00000000` and contain no sub-address.
 | Sequence Stop | `0x84` | None | Informs all devices that the sequence has stopped.  Devices should halt, but not necessarily reset to their start / ready state |
 
 ### Device commands
-These commands should be addressed to both a device-address and a sub-address.
+These commands should be addressed to both a device-address and a sub-address.  A sub-address of `0x00` indicates that the command is meant as a device-level command (e.g. The reset command should probably reset the whole device instead of just one sub-address), but actual implementation may vary.
+
 | Command | Command Byte | Payload Bytes | Description |
 | ---- | ---- | ---- | ---- |
 | Reset | `0x00` | None | Instructs device to halt and reset itself to a start / ready state |
