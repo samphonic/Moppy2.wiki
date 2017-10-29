@@ -7,3 +7,14 @@ The general goals of Moppy 2.0 are:
 * Support more musical devices (e.g. stepper motors, relays, HDDs) on more platforms (e.g. Raspberry Pi, Python)
 
 To that end, the plan is to create slightly more robust message protocol that offloads a tiny bit more logic onto the device-side of things, to free up the controller library to be a little more generic.  The GUI will be rewritten separate from the core logic code, and also allow remote configuration of the receiving devices.  And generally the project is going to be restructured a little to allow contributions for other platforms and instruments.
+
+## Message Protocol
+
+| Byte | Required? | Example | Contents |
+| ---- | --------- | ------- | -------- |
+| Start of Message | Yes | `01001101` | Always contains `01001101` and marks the start of a Moppy message |
+| Device Address | Yes | `00000001`<br/>(Device id 1)<br/>`00000000`<br/>(System message) | First half of device address.  `00000000` indicates a system-wide message. |
+| Sub-address | Yes (unless system message) | `00000011`<br/>(Sub-address 3) | Second half of device address. Only present if the previous byte **isn't** `00000000` indicating a system message. |
+| Length | Yes | `00000010`<br/> (Two byte body)| Indicates the number of bytes **following this byte** that make up the message body.  For example, a command with two payload bytes would have a length of 3. | 
+| Command | Yes | `00001010` | The command for this message (see table below) |
+| Payload | No | `01101011 00100010 ...` | Zero or more bytes containing relevant payload information for the given command. |
