@@ -9,6 +9,6 @@
 
 Welcome to the wiki for Moppy 2.0, a next-step in musical floppy drive (stepper motor, HDD, relay, &c.) technology.  This project is still in the experimental stages; if you're looking for a ready-to-run musical floppy solution, check out the [Orginal Moppy Project](https://github.com/SammyIAm/Moppy).
 
-[[FAQ|FAQ]]
+[[FAQ|faq]]  
 [[Getting Started|getting-started]] (coming soon)  
 [[Design Docs|design-docs]]
