@@ -9,7 +9,7 @@ The general goals of Moppy 2.0 are:
 To that end, the plan is to create slightly more robust message protocol that offloads a tiny bit more logic onto the device-side of things, to free up the controller library to be a little more generic.  The GUI will be rewritten separate from the core logic code, and also allow remote configuration of the receiving devices.  And generally the project is going to be restructured a little to allow contributions for other platforms and instruments.
 
 # Message Protocol
-Moppy messages have a 3-4 byte preamble, followed by a 1+ byte payload
+Moppy messages have a 3-4 byte preamble, followed by a 1+ byte message body
 ## Bytes
 
 | Byte | Required? | Example | Contents |
@@ -29,7 +29,7 @@ These commands should be addressed to `00000000` and contain no sub-address.
 | Command | Command Byte | Payload Bytes | Description |
 | ---- | ---- | ---- | ---- |
 | Ping | `0x80` | None | Requests a pong message from any Moppy devices on the network |
-| Pong | `0x81` | `[DeviceAddress]` `[NumberOfSubAddresses]` | A pong message returned by devices when requested by the controller.  The first payload byte indicates the device address, the second indicates the number of sub-addresses available on this device.  **Note:** It is allowed for multiple devices to have the same address, possibly with a different number of sub-addresses |
+| Pong | `0x81` | `[DeviceAddress]` `[MinSubAddress]` `[MaxSubAddress]`| A pong message returned by devices when requested by the controller.  The first payload byte indicates the device address, the second indicates the minimum subAddress (not including 0x00, which is a special case), and the third the max subAddress.  **Note:** It is allowed for multiple devices to have the same address, possibly with a different range of sub-addresses |
 | Reset | `0x82` | None | Instructs all devices to halt, and return to start / ready state |
 | Sequence Start | `0x83` | None | Informs all devices that a sequence has started (should precede note messages) |
 | Sequence Stop | `0x84` | None | Informs all devices that the sequence has stopped.  Devices should halt, but not necessarily reset to their start / ready state |
