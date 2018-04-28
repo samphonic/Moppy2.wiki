@@ -24,22 +24,22 @@ Moppy messages have a 3-4 byte preamble, followed by a 1+ byte message body
 ## Commands
 
 ### System commands
-These commands should be addressed to `00000000` and contain no sub-address.
+These commands should be addressed to `00000000` (the sub-address should be ignored).  Where possible commands are maped from relatively-equivalent MIDI commands (e.g. Start and Stop sequence) to ease conversion.
 
 | Command | Command Byte | Payload Bytes | Description |
 | ---- | ---- | ---- | ---- |
 | Ping | `0x80` | None | Requests a pong message from any Moppy devices on the network |
 | Pong | `0x81` | `[DeviceAddress]` `[MinSubAddress]` `[MaxSubAddress]`| A pong message returned by devices when requested by the controller.  The first payload byte indicates the device address, the second indicates the minimum subAddress (not including 0x00, which is a special case), and the third the max subAddress.  **Note:** It is allowed for multiple devices to have the same address, possibly with a different range of sub-addresses |
-| Reset | `0x82` | None | Instructs all devices to halt, and return to start / ready state |
-| Sequence Start | `0x83` | None | Informs all devices that a sequence has started (should precede note messages) |
-| Sequence Stop | `0x84` | None | Informs all devices that the sequence has stopped.  Devices should halt, but not necessarily reset to their start / ready state |
+| Reset | `0xff` | None | Instructs all devices to halt, and return to start / ready state |
+| Sequence Start | `0xfa` | None | Informs all devices that a sequence has started (should precede note messages) |
+| Sequence Stop | `0xfc` | None | Informs all devices that the sequence has stopped.  Devices should halt, but not necessarily reset to their start / ready state |
 
 ### Device commands
-These commands should be addressed to both a device-address and a sub-address.  A sub-address of `0x00` indicates that the command is meant as a device-level command (e.g. The reset command should probably reset the whole device instead of just one sub-address), but actual implementation may vary.
+These commands should be addressed to both a device-address and a sub-address.  A sub-address of `0x00` indicates that the command is meant as a device-level command (e.g. The reset command should probably reset the whole device instead of just one sub-address), but actual implementation may vary.  Where applicable, commands are mapped from the first four bits of the equivalent MIDI command (e.g. MIDI's `1001nnnn` Note On is mapped to `0x09`, Play Note)
 
 | Command | Command Byte | Payload Bytes | Description |
 | ---- | ---- | ---- | ---- |
 | Reset | `0x00` | None | Instructs device to halt and reset itself to a start / ready state |
-| Play Note | `0x01` | `[Note Number]` | Plays note indicated by number (which aligns to the MIDI note numbering standard).  MIDI supports only notes 0-127, so any numbers above 128 are probably undefined (but could be used?) |
-| Stop Note | `0x02` | `[Note Number]` | Stops playing the indicated note |
-| Bend Pitch | `0x03` | `[MSB][LSB]` | Bends the pitch of note on this device interpreting the two payload bytes as a *signed* 16-bit integer.  The actual bending procedure is a bit funky and left up to the implementer. |
+| Stop Note | `0x08` | `[Note Number]` | Stops playing the indicated note |
+| Play Note | `0x09` | `[Note Number]` | Plays note indicated by number (which aligns to the MIDI note numbering standard).  MIDI supports only notes 0-127, so any numbers above 128 are probably undefined (but could be used?) |
+| Bend Pitch | `0x0e` | `[MSB][LSB]` | Bends the pitch of note on this device interpreting the two payload bytes as a *signed* 16-bit integer.  The actual bending procedure is a bit funky and left up to the implementer. |
