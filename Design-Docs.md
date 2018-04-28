@@ -9,7 +9,7 @@ The general goals of Moppy 2.0 are:
 To that end, the plan is to create slightly more robust message protocol that offloads a tiny bit more logic onto the device-side of things, to free up the controller library to be a little more generic.  The GUI will be rewritten separate from the core logic code, and also allow remote configuration of the receiving devices.  And generally the project is going to be restructured a little to allow contributions for other platforms and instruments.
 
 # Message Protocol
-Moppy messages have a 3-4 byte preamble, followed by a 1+ byte message body
+Moppy messages have a 4 byte preamble, followed by a 1+ byte message body
 ## Bytes
 
 | Byte | Required? | Example | Contents |
