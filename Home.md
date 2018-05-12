@@ -11,5 +11,5 @@ Welcome to the wiki for Moppy 2.0, a next-step in musical floppy drive (stepper 
 
 [[FAQ|faq]]  
 [[Getting Started|getting-started]]  
-[[Getting Started (For Developers)|getting-started-dev]]  
+[[Getting Started (For Developers)|Getting-Started-with-Moppy-Development]]  
 [[Design Docs|design-docs]]
