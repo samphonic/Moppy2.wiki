@@ -5,5 +5,7 @@ Moppy uses Gradle to manage builds and dependencies so you'll need a development
 ### NetBeans
 You'll need to install the "Gradle Support" plugin first.  Then you should be able to open the MoppyLib and MoppyControlGUI folders as NetBeans projects.
 
+Sometimes NetBeans has some weird Gradle issues that prevent the projects from building correctly, but restarting NetBeans seems to resolve these for me.
+
 ### Eclipse
 You'll need to install the "Buildship Gradle Integration" plugin first.  Then you should be able to go to `File > Import > Gradle > Gradle Project` and import MoppyLib and MoppyControlGUI.
