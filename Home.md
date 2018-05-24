@@ -7,7 +7,9 @@
             /_/   /_/    /____/                   
 </pre>
 
-Welcome to the wiki for Moppy 2.0, a next-step in musical floppy drive (stepper motor, HDD, relay, &c.) technology.  This project is still in the experimental stages; if you're looking for a ready-to-run musical floppy solution, check out the [Orginal Moppy Project](https://github.com/SammyIAm/Moppy).
+Welcome to the wiki for Moppy 2.0, a next-step in musical floppy drive (stepper motor, HDD, relay, &c.) technology.  The releases here seem to be relatively stable and should work as well as or better than the [Orginal Moppy Project](https://github.com/SammyIAm/Moppy), but I'll leave that link there just in case someone needs the old version.
+
+Check out __Getting Started__ for (continually improving) instructions on getting things set up for you first musical floppy drive.
 
 [[FAQ|faq]]  
 [[Getting Started|getting-started]]  
