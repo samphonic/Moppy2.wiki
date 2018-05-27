@@ -41,5 +41,5 @@ These commands should be addressed to both a device-address and a sub-address.  
 | ---- | ---- | ---- | ---- |
 | Reset | `0x00` | None | Instructs device to halt and reset itself to a start / ready state |
 | Stop Note | `0x08` | `[Note Number]` | Stops playing the indicated note |
-| Play Note | `0x09` | `[Note Number]` | Plays note indicated by number (which aligns to the MIDI note numbering standard).  MIDI supports only notes 0-127, so any numbers above 128 are probably undefined (but could be used?) |
+| Play Note | `0x09` | `[Note Number] [Velocity]` | Plays note indicated by number (which aligns to the MIDI note numbering standard).  MIDI supports only notes 0-127, so any numbers above 128 are probably undefined (but could be used?).  Velocity is likewise from 1-127 (0 velocity is remapped as a Stop Note event) |
 | Bend Pitch | `0x0e` | `[MSB][LSB]` | Bends the pitch of note on this device interpreting the two payload bytes as a *signed* 16-bit integer.  The actual bending procedure is a bit funky and left up to the implementer. |
