@@ -1,4 +1,4 @@
-These instructions will continue to be improved as I have time and as people run into (and solve) novel issues.
+These instructions will continue to be improved as I have time and as people run into (and solve) novel issues.  You can also check out the [video tutorial](https://youtu.be/D2iswCnV9ec), or the [MAKE magazine tutorial](https://makezine.com/projects/how-to-create-floppy-drive-music/) for slightly more visually appealing options.
 
 ## Hardware Setup
 
