@@ -14,5 +14,5 @@ Check out __Getting Started__ for (continually improving) instructions on gettin
 [[FAQ|faq]]  
 [[Getting Started|getting-started]]  
 [[Getting Started (For Developers)|Getting-Started-with-Moppy-Development]]  
-[[Design Docs|design-docs]]
+[[Design Docs|design-docs]]  
 [[Ports|ports]]
